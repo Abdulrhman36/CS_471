@@ -1,0 +1,51 @@
+{% extends "layout/base.html" %}
+{% load static %}
+{% block title %}HTML5 Tables{% endblock title %}
+{% block stylesheets %}
+<link rel="stylesheet" href="{% static 'main.css' %}">
+{% endblock stylesheets %}
+{% block content %}
+<main class="tables-demo">
+  <table class="html5-table fruit-table">
+    <thead>
+      <tr>
+        <th scope="col">Fruit</th>
+        <th scope="col">Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Apple</td><td>$0.25</td></tr>
+      <tr><td>Orange</td><td>$0.50</td></tr>
+      <tr><td>Banana</td><td>$1.00</td></tr>
+      <tr><td>Pineapple</td><td>$2.00</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><th scope="row">Total</th><th>$3.75</th></tr>
+    </tfoot>
+  </table>
+
+  <div class="table-scroll">
+    <table class="html5-table camel-table">
+      <thead>
+        <tr>
+          <th class="camel-image-cell" rowspan="2" scope="col">
+            <img class="camel-image" src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&amp;fit=crop&amp;w=480&amp;h=360&amp;q=80" alt="Desert sand dunes">
+          </th>
+          <th class="camel-title" colspan="4" scope="colgroup">Camelid comparison<br>Approximate as of 6/2011</th>
+        </tr>
+        <tr>
+          <th scope="col"># of humps</th>
+          <th scope="col">Indigenous region</th>
+          <th scope="col">Spits?</th>
+          <th scope="col">Produces wool?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Dromedary</th><td>1</td><td>Arabian Peninsula</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Camels (bactrian)</th><td>2</td><td>Africa/Asia</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Llamas</th><td>1</td><td>Andes Mountains</td><td>Yes</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+{% endblock content %}

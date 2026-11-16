@@ -1,0 +1,105 @@
+#link-states {
+  width: 100%;
+}
+
+.link-row {
+  display: block;
+  padding: 14px 8px;
+  text-align: center;
+  text-decoration: underline;
+}
+
+.new-tab {
+  background-color: #a6f0b4;
+  color: #e74747;
+}
+
+.same-tab {
+  background-color: #555555;
+  color: #d7b526;
+}
+
+.same-tab-alt {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+#link-states a:link {
+  text-decoration: underline;
+}
+
+#link-states a:visited {
+  color: #bd91cd;
+}
+
+#link-states a:hover {
+  background-color: #24744d;
+  color: #ffffff;
+}
+
+#link-states a:active {
+  background-color: #f0bf75;
+  color: #35200b;
+}
+
+#formatting-title {
+  padding: 10px;
+  background-color: #f5f6df;
+  color: #17802b;
+}
+
+#listing-title {
+  padding: 10px;
+  background-color: #5e9fa0;
+  color: #ffffff;
+}
+
+.tables-demo {
+  text-align: center;
+}
+
+.html5-table {
+  border: 1px solid #888888;
+  border-collapse: collapse;
+  color: #222222;
+  margin: 20px auto;
+}
+
+.html5-table caption {
+  padding: 4px;
+}
+
+.html5-table th,
+.html5-table td {
+  border: 1px solid #888888;
+  padding: 3px 6px;
+}
+
+.fruit-table {
+  width: 100px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.camel-table {
+  width: 660px;
+  max-width: 100%;
+}
+
+.camel-title {
+  height: 96px;
+}
+
+.camel-image-cell {
+  width: 36%;
+  min-width: 200px;
+}
+
+.camel-image {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
