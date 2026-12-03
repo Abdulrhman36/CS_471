@@ -6,10 +6,9 @@
 <h1>Book Search Results</h1>
 {% if books %}
   <ul>
-    {% for item in books %}
-      <li>
-        <strong>{{ item.title }}</strong> by {{ item.author }}
-      </li>
+    {% for obj in books %}
+      ID: {{obj.id}}, Title: {{obj.title}}
+      <hr>
     {% endfor %}
   </ul>
 {% else %}
