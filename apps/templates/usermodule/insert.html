@@ -1,0 +1,83 @@
+{% block title %}Insert Address{% endblock %}
+{% load static %}
+{% block stylesheets %}
+<link rel="stylesheet" href="{% static 'main.css' %}">
+{% endblock stylesheets %}
+
+{% block content %}
+<form method="POST">
+    {% csrf_token %}
+    <h3>Insert Address</h3>
+    <div name ="address">
+        <label for="city">City:</label>
+        <input type="text" name="address" id="city">
+    </div>
+    <div>
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name">
+        <label for="age">Age:</label>
+        <input type="text" name="age" id="age">
+    </div>
+    <button type="submit">Submit</button>
+
+    <h2>result</h2>
+
+    {% if student %}
+    <table class="table table-striped html5-table">
+        <thead>
+            <tr>
+                <th>student ID</th>
+                <th>Student Name</th>
+                <th>Student Age</th>
+                <th>Student Address</th>
+            </tr>
+        </thead>
+        <tbody>
+          {% for item in student %}
+            <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.age }}</td>
+                <td>{{ item.address.city }}</td>
+            </tr>
+            {% endfor %}
+                
+        </tbody>
+    </table>
+    {% endif %}
+</form>
+
+<form method="GET">
+    <label for="city">Search by City:</label>
+    <input type="text" name="city" id="city">
+
+    <button type="submit">Search</button>
+</form>
+{% if search_results %}
+<h3>Search Results</h3>
+<table class="table table-striped html5-table">
+    <thead>
+        <tr>
+            <th>student ID</th>
+            <th>Student Name</th>
+            <th>Student Age</th>
+            <th>Student Address</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in search_results %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.age }}</td>
+            <td>{{ item.address.city }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No students with the same address found.</p>
+{% endif %}
+
+
+{% endblock content %}

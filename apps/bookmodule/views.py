@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.db.models import Q, Avg, Count, Max, Min, Sum
 from .models import Book
 # Create your views here.
 
@@ -63,3 +64,25 @@ def complex_query(request):
         return render(request, 'bookmodule/bookList.html', {'books':mybooks})
     else:
         return render(request, 'bookmodule/index.html')
+
+#lab-8
+
+def task1(request):
+    return render(request, 'bookmodule/less_price.html', {'books': Book.objects.order_by('price')[:5]})
+def task2(request):
+    return render(request, 'bookmodule/higher_edition.html', {'books': Book.objects.order_by('edition')[:5]})
+def task3(request):
+    books = Book.objects.filter(
+        ~Q(title__icontains='qu') & ~Q(author__icontains='qu')
+    ).order_by('edition')[:5]
+    return render(request, 'bookmodule/lower_edition.html', {'books': books})
+def task4(request):
+    return render(request, 'bookmodule/title_order.html', {'books': Book.objects.order_by('title')})
+def task5(request):
+    Books = {}
+    Books['num_books'] = Book.objects.aggregate(num_books=Count('id'))['num_books']
+    Books['total_price'] = Book.objects.aggregate(total_price=Sum('price'))['total_price']
+    Books['avg_price'] = Book.objects.aggregate(avg_price=Avg('price'))['avg_price']
+    Books['maximum_price'] = Book.objects.aggregate(maximum_price=Max('price'))['maximum_price']
+    Books['minimum_price'] = Book.objects.aggregate(minimum_price=Min('price'))['minimum_price']
+    return render(request, 'bookmodule/aggregation.html', {'books': Books})

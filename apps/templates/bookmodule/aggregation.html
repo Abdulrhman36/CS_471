@@ -1,0 +1,40 @@
+{% extends "layout/base.html" %}
+{% load static %}
+
+{% block title %} Display Aggregated Data {% endblock title%}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{% static 'main.css' %}">
+{% endblock stylesheets %}
+
+{% block content%} 
+
+{% if books %}
+
+    <table class="table table-striped html5-table">
+        <thead>
+            <tr>
+                <th>Number of Books</th>
+                <th>Total Price</th>
+                <th>Average Price</th>
+                <th>Maximum Price</th>
+                <th>Minimum Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td>{{ books.num_books }}</td>
+                <td>{{ books.total_price }}</td>
+                <td>{{ books.avg_price }}</td>
+                <td>{{ books.maximum_price }}</td>
+                <td>{{ books.minimum_price }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+{% else %}
+    <p>No books found.</p>
+{% endif %}
+
+{% endblock content %}
